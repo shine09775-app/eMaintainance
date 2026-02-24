@@ -1,0 +1,661 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>eMaintainance - Mobile Web</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #dbe2ea;
+      --brand: #0f172a;
+      --brand-soft: #e2e8f0;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --danger: #be123c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+      min-height: 100%;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 45%, #eef2f7 100%);
+      position: relative;
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .subtitle {
+      margin-top: 2px;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .content {
+      padding: 14px 14px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card-body { padding: 12px; }
+
+    .plant-select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: .95rem;
+      color: var(--ink);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi .num {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .kpi .label {
+      font-size: .72rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .num.ok { color: var(--ok); }
+    .num.warn { color: var(--warn); }
+    .num.danger { color: var(--danger); }
+
+    .section-head {
+      margin: 0 0 8px;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .action-btn strong {
+      display: block;
+      font-size: .88rem;
+      margin-bottom: 2px;
+    }
+
+    .action-btn span {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    .list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .list-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .list-item h4 {
+      margin: 0;
+      font-size: .88rem;
+      line-height: 1.3;
+    }
+
+    .meta {
+      margin-top: 4px;
+      font-size: .72rem;
+      color: var(--muted);
+      display: grid;
+      gap: 2px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      font-size: .68rem;
+      white-space: nowrap;
+    }
+
+    .chip.service { background: #dbeafe; border-color: #bfdbfe; color: #1e3a8a; }
+    .chip.factory { background: #ecfeff; border-color: #a5f3fc; color: #155e75; }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .check-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-item {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-item label {
+      font-size: .86rem;
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #0f172a;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      bottom: calc(70px + env(safe-area-inset-bottom));
+      z-index: 12;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress {
+      height: 8px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 8px;
+    }
+
+    .progress > div {
+      height: 100%;
+      width: 0;
+      background: #0f172a;
+      transition: width .2s ease;
+    }
+
+    .primary {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .bottom-nav-inner {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--line);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: .68rem;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .small {
+      font-size: .74rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .content { padding: 16px 18px 22px; }
+      .action-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <h1 class="title">eMaintainance</h1>
+      <div class="subtitle">Mobile Web Application</div>
+    </header>
+
+    <main class="content">
+      <section id="page-dashboard" class="page active" aria-label="dashboard">
+        <article class="card">
+          <div class="card-body">
+            <div class="section-head">เลือกโรงงาน</div>
+            <select id="plantSelect" class="plant-select" aria-label="เลือกโรงงาน">
+              <option value="Plant A">Plant A - บางปะกง</option>
+              <option value="Plant B">Plant B - ลาดกระบัง</option>
+              <option value="Plant C">Plant C - ชลบุรี</option>
+            </select>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="section-head">สถานะวันนี้</div>
+            <div class="kpi-grid">
+              <div class="kpi">
+                <span class="num ok" id="kpiDone">12</span>
+                <span class="label">ตรวจเช็กแล้ว</span>
+              </div>
+              <div class="kpi">
+                <span class="num warn" id="kpiPending">5</span>
+                <span class="label">รอดำเนินการ</span>
+              </div>
+              <div class="kpi">
+                <span class="num danger" id="kpiIssue">2</span>
+                <span class="label">พบประเด็น</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="section-head">งานหลัก</div>
+            <div class="action-grid">
+              <button class="action-btn" data-open-page="inspect">
+                <strong>ตรวจเช็กประจำวัน</strong>
+                <span>เปิด checklist หน้างาน</span>
+              </button>
+              <button class="action-btn" data-open-page="plan">
+                <strong>แผนงานซ่อมบำรุง</strong>
+                <span>ดูแผนงานตามปฏิทิน</span>
+              </button>
+              <button class="action-btn" data-open-page="cm-list">
+                <strong>รายการ CM</strong>
+                <span>ติดตาม case ค้างดำเนินการ</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="page-inspect" class="page" aria-label="inspect categories">
+        <article class="card">
+          <div class="card-body">
+            <div class="row">
+              <div class="section-head">หมวดตรวจเช็ก</div>
+              <span class="small" id="activePlant">Plant A</span>
+            </div>
+            <div class="action-grid" id="categoryGrid"></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="page-checklist" class="page" aria-label="checklist">
+        <article class="card">
+          <div class="card-body">
+            <div class="row">
+              <div>
+                <div class="section-head" id="checklistTitle">Checklist</div>
+                <div class="small">แตะรายการที่ตรวจแล้ว</div>
+              </div>
+              <button class="action-btn" style="padding:6px 8px; min-width:auto" data-back-to="inspect">ย้อนกลับ</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="check-grid" id="checklistGrid"></div>
+
+        <div class="sticky-bar">
+          <div class="row small">
+            <span>ความคืบหน้า</span>
+            <strong id="progressText">0/0</strong>
+          </div>
+          <div class="progress"><div id="progressBar"></div></div>
+          <button class="primary" id="saveChecklist">บันทึกผลตรวจ</button>
+        </div>
+      </section>
+
+      <section id="page-plan" class="page" aria-label="maintenance plan">
+        <article class="card">
+          <div class="card-body">
+            <div class="section-head">แผนงานซ่อมบำรุง (7 วัน)</div>
+            <div class="list" id="planList"></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="page-cm-list" class="page" aria-label="cm list">
+        <article class="card">
+          <div class="card-body">
+            <div class="section-head">รายการ CM เปิดอยู่</div>
+            <div class="list" id="cmList"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-nav="dashboard">หน้าหลัก</button>
+      <button class="nav-btn" data-nav="inspect">ตรวจเช็ก</button>
+      <button class="nav-btn" data-nav="plan">แผนงาน</button>
+      <button class="nav-btn" data-nav="cm-list">CM</button>
+    </div>
+  </nav>
+
+  <script>
+    const pages = {
+      dashboard: document.getElementById("page-dashboard"),
+      inspect: document.getElementById("page-inspect"),
+      checklist: document.getElementById("page-checklist"),
+      plan: document.getElementById("page-plan"),
+      "cm-list": document.getElementById("page-cm-list")
+    };
+
+    const categories = {
+      "มิกเซอร์": [
+        "ตรวจความพร้อมระบบหล่อลื่น",
+        "เช็กการรั่วซึมของ Hydraulic",
+        "ทดสอบ Emergency stop",
+        "ตรวจเสียงผิดปกติของมอเตอร์"
+      ],
+      "ชุดชั่งซีเมนต์": [
+        "เช็กค่า load cell",
+        "ตรวจการค้างของ slide gate",
+        "ทำความสะอาด hopper",
+        "ทดสอบ calibration"
+      ],
+      "ชุดชั่งน้ำยา": [
+        "เช็กปั๊มจ่ายน้ำยา",
+        "ตรวจสายดูดและวาล์ว",
+        "ยืนยันค่า flow meter"
+      ],
+      "สกรูซีเมนต์": [
+        "ตรวจแบริ่งหัว-ท้ายสกรู",
+        "เช็กเสียงผิดปกติ",
+        "เช็ก alignment coupling"
+      ],
+      "ระบบปั๊มลม": [
+        "ตรวจแรงดันใช้งาน",
+        "ระบายน้ำจากถังลม",
+        "ตรวจการทำงาน auto drain"
+      ],
+      "Safety": [
+        "เช็กสัญญาณเตือนหน้างาน",
+        "ตรวจ Fire extinguisher",
+        "ตรวจป้ายเตือนและทางหนีไฟ"
+      ]
+    };
+
+    const planData = [
+      { task: "PM มิกเซอร์", plant: "Plant A", date: "จันทร์ 09:00" },
+      { task: "Calibration ชุดชั่งซีเมนต์", plant: "Plant B", date: "อังคาร 13:30" },
+      { task: "ตรวจระบบปั๊มลม", plant: "Plant C", date: "พุธ 10:00" },
+      { task: "Safety Audit", plant: "Plant A", date: "พฤหัส 15:00" }
+    ];
+
+    const cmData = [
+      { item: "Mixer #2 vibration สูง", by: "โรงงาน", plant: "Plant A", openedAt: "22/02/2026", planDate: "24/02/2026" },
+      { item: "ชุดชั่งน้ำยาไม่เสถียร", by: "Service", plant: "Plant B", openedAt: "21/02/2026", planDate: "25/02/2026" },
+      { item: "ลมตกช่วงพีคโหลด", by: "โรงงาน", plant: "Plant C", openedAt: "20/02/2026", planDate: "26/02/2026" }
+    ];
+
+    let currentPage = "dashboard";
+    let currentCategory = "มิกเซอร์";
+    let currentChecks = [];
+
+    const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
+    const categoryGrid = document.getElementById("categoryGrid");
+    const checklistGrid = document.getElementById("checklistGrid");
+    const checklistTitle = document.getElementById("checklistTitle");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const planList = document.getElementById("planList");
+    const cmList = document.getElementById("cmList");
+    const activePlant = document.getElementById("activePlant");
+    const plantSelect = document.getElementById("plantSelect");
+
+    function setPage(page) {
+      currentPage = page;
+      Object.entries(pages).forEach(([key, el]) => {
+        el.classList.toggle("active", key === page);
+      });
+
+      navButtons.forEach((btn) => {
+        const active = btn.dataset.nav === page;
+        btn.classList.toggle("active", active);
+      });
+    }
+
+    function renderCategories() {
+      categoryGrid.innerHTML = "";
+      Object.keys(categories).forEach((name) => {
+        const btn = document.createElement("button");
+        btn.className = "action-btn";
+        btn.innerHTML = `<strong>${name}</strong><span>${categories[name].length} รายการ</span>`;
+        btn.addEventListener("click", () => {
+          currentCategory = name;
+          currentChecks = Array(categories[name].length).fill(false);
+          renderChecklist();
+          setPage("checklist");
+        });
+        categoryGrid.appendChild(btn);
+      });
+    }
+
+    function renderChecklist() {
+      checklistTitle.textContent = `Checklist: ${currentCategory}`;
+      checklistGrid.innerHTML = "";
+
+      categories[currentCategory].forEach((item, i) => {
+        const row = document.createElement("div");
+        row.className = "check-item";
+        row.innerHTML = `<label for="check-${i}">${item}</label><input id="check-${i}" type="checkbox" ${currentChecks[i] ? "checked" : ""}>`;
+
+        const cb = row.querySelector("input");
+        cb.addEventListener("change", (e) => {
+          currentChecks[i] = e.target.checked;
+          updateProgress();
+        });
+
+        checklistGrid.appendChild(row);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = currentChecks.length;
+      const done = currentChecks.filter(Boolean).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressText.textContent = `${done}/${total}`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function renderPlan() {
+      planList.innerHTML = "";
+      planData.forEach((it) => {
+        const el = document.createElement("article");
+        el.className = "list-item";
+        el.innerHTML = `
+          <div>
+            <h4>${it.task}</h4>
+            <div class="meta">
+              <span>โรงงาน: ${it.plant}</span>
+              <span>กำหนดการ: ${it.date}</span>
+            </div>
+          </div>
+          <span class="chip factory">Plan</span>
+        `;
+        planList.appendChild(el);
+      });
+    }
+
+    function renderCm() {
+      cmList.innerHTML = "";
+      cmData.forEach((it) => {
+        const el = document.createElement("article");
+        const badge = it.by === "Service" ? "service" : "factory";
+        el.className = "list-item";
+        el.innerHTML = `
+          <div>
+            <h4>${it.item}</h4>
+            <div class="meta">
+              <span>โรงงาน: ${it.plant}</span>
+              <span>เปิดเคส: ${it.openedAt}</span>
+              <span>แผนดำเนินการ: ${it.planDate}</span>
+            </div>
+          </div>
+          <span class="chip ${badge}">${it.by}</span>
+        `;
+        cmList.appendChild(el);
+      });
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => setPage(btn.dataset.nav));
+    });
+
+    document.querySelectorAll("[data-open-page]").forEach((btn) => {
+      btn.addEventListener("click", () => setPage(btn.dataset.openPage));
+    });
+
+    document.querySelectorAll("[data-back-to]").forEach((btn) => {
+      btn.addEventListener("click", () => setPage(btn.dataset.backTo));
+    });
+
+    document.getElementById("saveChecklist").addEventListener("click", () => {
+      const done = currentChecks.filter(Boolean).length;
+      alert(`บันทึกผลตรวจเรียบร้อย (${done}/${currentChecks.length} รายการ)`);
+      const pending = Math.max(0, Number(document.getElementById("kpiPending").textContent || 0) - 1);
+      document.getElementById("kpiPending").textContent = String(pending);
+      setPage("dashboard");
+    });
+
+    plantSelect.addEventListener("change", () => {
+      activePlant.textContent = plantSelect.value;
+    });
+
+    renderCategories();
+    renderPlan();
+    renderCm();
+    currentChecks = Array(categories[currentCategory].length).fill(false);
+    renderChecklist();
+    setPage("dashboard");
+  </script>
+</body>
+</html>

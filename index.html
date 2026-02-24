@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f2347" />
+    <title>CPAC eMaintenance Mobile Web</title>
+    <style>
+      body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; background: #f8fafc; color: #0f172a; }
+      .fallback { display: none; max-width: 560px; margin: 40px auto; padding: 20px; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+      .card h1 { margin: 0 0 8px; font-size: 1.1rem; }
+      .card p { margin: 0 0 12px; color: #475569; }
+      .links { display: grid; gap: 8px; }
+      .links a { display: block; text-decoration: none; background: #0f2347; color: #fff; padding: 10px 12px; border-radius: 8px; }
+    </style>
+  </head>
+  <body class="bg-slate-100">
+    <div id="root"></div>
+    <div id="fallback" class="fallback">
+      <div class="card">
+        <h1>CPAC eMaintenance</h1>
+        <p>เปิดใช้งานแบบไฟล์ตรง จึงแสดงหน้าเดโม HTML แทนแอป React</p>
+        <div class="links">
+          <a href="./eMaintenance_Claude.html">เปิดหน้า eMaintenance_Claude</a>
+          <a href="./mobile_eMaintainance.html">เปิดหน้า mobile_eMaintainance</a>
+        </div>
+      </div>
+    </div>
+    <script>
+      const isFileProtocol = window.location.protocol === "file:";
+      if (isFileProtocol) {
+        document.getElementById("root").style.display = "none";
+        document.getElementById("fallback").style.display = "block";
+      } else {
+        const script = document.createElement("script");
+        script.type = "module";
+        script.src = "/src/main.tsx";
+        document.body.appendChild(script);
+      }
+    </script>
+  </body>
+</html>

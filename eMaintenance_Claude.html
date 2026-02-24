@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#1a6fe8"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<title>eMaintenance · คอนกรีตผสมเสร็จ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f0f6ff;
+  --bg2:#e4efff;
+  --surface:#ffffff;
+  --surface2:#f5f9ff;
+  --border:#d0e3ff;
+  --border2:#b8d4ff;
+  --ink:#0d1b2e;
+  --ink2:#2c4a6e;
+  --muted:#7a9cbf;
+  --accent:#1a6fe8;
+  --accent2:#2f80f5;
+  --ok:#0a9e6e;
+  --ok-bg:rgba(10,158,110,.1);
+  --warn:#d97706;
+  --warn-bg:rgba(217,119,6,.1);
+  --danger:#dc2626;
+  --danger-bg:rgba(220,38,38,.1);
+  --info:#6d28d9;
+  --info-bg:rgba(109,40,217,.1);
+  --r:14px;
+  --r2:10px;
+  --r3:20px;
+  --shadow:0 2px 16px rgba(26,111,232,.1);
+  --font:'IBM Plex Sans Thai',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:var(--font)}
+
+/* ──────── SCROLLBAR ──────── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ──────── LAYOUT ──────── */
+.app{width:100%;max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;display:flex;flex-direction:column}
+
+/* ──────── TOPBAR ──────── */
+.topbar{position:sticky;top:0;z-index:50;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(135deg,#1a6fe8 0%,#1558c0 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.15);display:flex;align-items:center;gap:10px}
+.topbar-logo{width:32px;height:32px;background:rgba(255,255,255,.25);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:700;color:#fff}
+.topbar-text{flex:1;min-width:0}
+.topbar-title{font-size:.95rem;font-weight:700;color:#fff;letter-spacing:.3px}
+.topbar-sub{font-size:.7rem;color:rgba(255,255,255,.75);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-actions{display:flex;gap:6px}
+.icon-btn{width:34px;height:34px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;flex-shrink:0}
+
+/* ──────── CONTENT ──────── */
+.content{flex:1;overflow-y:auto;padding:12px 12px calc(88px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+
+/* ──────── CARD ──────── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.card-head{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:.85rem;font-weight:600;color:var(--ink);letter-spacing:.2px}
+.card-badge{font-size:.68rem;font-weight:600;padding:3px 8px;border-radius:999px}
+.card-body{padding:12px 14px}
+.card-body+.card-body{border-top:1px solid var(--border)}
+
+/* ──────── ROLE BANNER ──────── */
+.role-banner{background:linear-gradient(135deg,var(--accent) 0%,#1d4ed8 100%);border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.role-banner::before{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(255,255,255,.06);border-radius:50%}
+.role-avatar{width:44px;height:44px;background:rgba(255,255,255,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.role-info h3{margin:0;font-size:.95rem;font-weight:700;color:#fff}
+.role-info p{margin:2px 0 0;font-size:.72rem;color:rgba(255,255,255,.75)}
+.role-tag{margin-left:auto;background:rgba(255,255,255,.2);border-radius:8px;padding:4px 10px;font-size:.7rem;font-weight:600;color:#fff;white-space:nowrap;flex-shrink:0}
+
+/* ──────── KPI GRID ──────── */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r2);padding:10px 8px;text-align:center;cursor:pointer;transition:border-color .15s,transform .1s}
+.kpi:active{transform:scale(.97)}
+.kpi-num{font-size:1.3rem;font-weight:700;line-height:1;margin-bottom:4px;font-family:var(--mono)}
+.kpi-label{font-size:.68rem;color:var(--muted);line-height:1.3}
+.kpi-num.ok{color:#059669}
+.kpi-num.warn{color:#b45309}
+.kpi-num.danger{color:#dc2626}
+.kpi-num.info{color:#6d28d9}
+.kpi.ok-bg{border-color:#6ee7b7;background:#f0fdf4}
+.kpi.warn-bg{border-color:#fcd34d;background:#fffbeb}
+.kpi.danger-bg{border-color:#fca5a5;background:#fff1f2}
+
+/* ──────── ALERT STRIP ──────── */
+.alert-strip{border-radius:var(--r2);padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:.78rem}
+.alert-strip.danger{background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c}
+.alert-strip.warn{background:#fef3c7;border:1px solid #fcd34d;color:#92400e}
+.alert-strip.ok{background:#d1fae5;border:1px solid #6ee7b7;color:#065f46}
+.alert-icon{font-size:18px;flex-shrink:0}
+
+/* ──────── ACTION GRID ──────── */
+.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.action-btn{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r2);padding:12px;text-align:left;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .15s;display:flex;flex-direction:column;gap:4px}
+.action-btn:active{background:#e8f0ff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,111,232,.1);transform:scale(.98)}
+.action-btn .ab-icon{font-size:22px;margin-bottom:2px}
+.action-btn .ab-title{font-size:.82rem;font-weight:600;color:var(--ink);line-height:1.3}
+.action-btn .ab-sub{font-size:.7rem;color:var(--muted)}
+
+/* ──────── LIST ITEMS ──────── */
+.list{display:flex;flex-direction:column;gap:8px}
+.list-item{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r2);padding:11px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.list-item:active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,111,232,.1)}
+.list-item h4{margin:0;font-size:.84rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.li-meta{margin-top:5px;font-size:.7rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.li-meta span{display:flex;align-items:center;gap:4px}
+
+/* ──────── CHIPS ──────── */
+.chip{border-radius:999px;padding:3px 9px;font-size:.66rem;font-weight:600;white-space:nowrap;flex-shrink:0}
+.chip.open{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.chip.progress{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.chip.done{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.chip.pm{background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+.chip.cm{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.chip.service{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.chip.factory{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7}
+.chip.overdue{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+
+/* ──────── PRIORITY DOT ──────── */
+.priority{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.priority.high{background:var(--danger)}
+.priority.med{background:var(--warn)}
+.priority.low{background:var(--ok)}
+
+/* ──────── SECTION HEAD ──────── */
+.sec-head{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px}
+
+/* ──────── SEPARATOR ──────── */
+.sep{height:1px;background:var(--border);margin:4px 0}
+
+/* ──────── PAGE ──────── */
+.page{display:none;flex-direction:column;gap:10px;animation:fadeIn .2s ease}
+.page.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ──────── CHECK ITEMS ──────── */
+.check-grid{display:flex;flex-direction:column;gap:7px}
+.check-item{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r2);padding:11px 12px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:border-color .15s}
+.check-item.checked{border-color:#6ee7b7;background:#f0fdf4}
+.check-item.issue{border-color:#fca5a5;background:#fff1f2}
+.check-cb{width:20px;height:20px;border:2px solid var(--border2);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background .15s,border-color .15s}
+.check-item.checked .check-cb{background:#059669;border-color:#059669;color:#fff}
+.check-item.issue .check-cb{background:#dc2626;border-color:#dc2626;color:#fff}
+.check-label{flex:1}
+.check-label strong{display:block;font-size:.83rem;font-weight:500;color:var(--ink);line-height:1.3}
+.check-label small{font-size:.7rem;color:var(--muted)}
+.check-actions{display:flex;gap:6px;margin-top:6px}
+.check-radio{padding:4px 10px;border-radius:999px;font-size:.7rem;border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.check-radio.sel-ok{background:#d1fae5;border-color:#059669;color:#065f46;font-weight:600}
+.check-radio.sel-issue{background:#fee2e2;border-color:#dc2626;color:#dc2626;font-weight:600}
+
+/* ──────── PROGRESS BAR ──────── */
+.progress-wrap{margin:8px 0}
+.progress-track{height:6px;background:var(--border2);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;border-radius:999px;transition:width .3s ease}
+.progress-fill.green{background:var(--ok)}
+.progress-fill.yellow{background:var(--warn)}
+.progress-fill.red{background:var(--danger)}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:.75rem;color:var(--muted)}
+.progress-row strong{color:var(--ink);font-family:var(--mono)}
+
+/* ──────── PRIMARY BTN ──────── */
+.btn-primary{width:100%;border:0;border-radius:10px;padding:12px;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;transition:opacity .15s}
+.btn-primary:active{opacity:.85}
+.btn-primary:disabled{opacity:.4;cursor:default}
+.btn-danger{width:100%;border:0;border-radius:10px;padding:12px;background:var(--danger);color:#fff;font-weight:700;font-size:.9rem;cursor:pointer}
+.btn-outline{width:100%;border:1px solid var(--border2);border-radius:10px;padding:11px;background:#fff;color:var(--ink2);font-weight:600;font-size:.85rem;cursor:pointer;transition:border-color .15s,background .15s}
+.btn-outline:active{background:var(--surface2)}
+
+/* ──────── BOTTOM NAV ──────── */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+.bottom-nav-inner{pointer-events:auto;width:100%;max-width:480px;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;gap:4px}
+.bottom-nav-inner.nav-5{grid-template-columns:repeat(5,1fr)}
+.bottom-nav-inner.nav-4{grid-template-columns:repeat(4,1fr)}
+.nav-btn{border:0;background:transparent;color:var(--muted);border-radius:10px;padding:7px 4px;font-size:.62rem;line-height:1.3;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s,background .15s}
+.nav-btn.active{background:rgba(26,111,232,.1);color:var(--accent);font-weight:600}
+.nav-icon{font-size:20px;line-height:1}
+
+/* ──────── INPUT / SELECT ──────── */
+.input-row{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.input-label{font-size:.76rem;font-weight:600;color:var(--ink2)}
+.input-field,.select-field,.textarea-field{width:100%;background:#fff;border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.input-field:focus,.select-field:focus,.textarea-field:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,111,232,.1)}
+.select-field{-webkit-appearance:none}
+.textarea-field{resize:none;min-height:80px}
+
+/* ──────── MODAL ──────── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,40,100,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:flex-end;padding-bottom:env(safe-area-inset-bottom)}
+.modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+.modal-sheet{width:100%;max-width:480px;margin:0 auto;background:#fff;border-radius:var(--r3) var(--r3) 0 0;padding:0;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -4px 32px rgba(26,111,232,.15)}
+.modal-handle{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:10px auto 4px}
+.modal-head{padding:10px 16px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:.95rem;font-weight:700;color:var(--ink)}
+.modal-close{font-size:22px;color:var(--muted);cursor:pointer;padding:0 4px;line-height:1}
+.modal-body{padding:14px;overflow-y:auto;flex:1;background:#fff}
+.modal-footer{padding:10px 14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;background:#fff}
+
+/* ──────── TABS ──────── */
+.tabs{display:flex;gap:4px;padding:10px 14px 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{border:1px solid var(--border2);background:#fff;color:var(--muted);border-radius:999px;padding:6px 14px;font-size:.78rem;white-space:nowrap;cursor:pointer;transition:all .15s;flex-shrink:0}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+/* ──────── REGION DRILL ──────── */
+.region-item{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r2);padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.region-item:active{border-color:var(--accent)}
+.region-dot{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.region-text{flex:1}
+.region-name{font-size:.85rem;font-weight:600}
+.region-count{font-size:.7rem;color:var(--muted);margin-top:2px}
+.region-arrow{color:var(--muted);font-size:16px}
+
+/* ──────── SPARKBAR ──────── */
+.sparkbar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sparkbar-label{font-size:.72rem;color:var(--muted);width:90px;flex-shrink:0}
+.sparkbar-track{flex:1;height:8px;background:var(--border2);border-radius:999px;overflow:hidden}
+.sparkbar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.sparkbar-val{font-size:.72rem;font-family:var(--mono);color:var(--ink2);width:36px;text-align:right;flex-shrink:0}
+
+/* ──────── STICKY BAR ──────── */
+.sticky-bar{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:var(--r);padding:10px;margin-top:4px;box-shadow:var(--shadow)}
+
+/* ──────── CM CARD ──────── */
+.cm-card{background:#fff;border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow)}
+.cm-card-head{padding:10px 12px;display:flex;align-items:center;gap:10px;background:var(--surface2)}
+.cm-priority-bar{width:4px;height:40px;border-radius:2px;flex-shrink:0}
+.cm-id{font-size:.68rem;color:var(--muted);font-family:var(--mono)}
+.cm-title{font-size:.84rem;font-weight:600;margin:2px 0 0}
+.cm-body{padding:8px 12px 12px}
+.cm-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cm-step{display:flex;gap:8px;align-items:flex-start;font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.cm-step-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;margin-top:1px}
+.cm-step-dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.cm-step-dot.cur{border-color:var(--accent);color:var(--accent)}
+
+/* ──────── SPAREPART TABLE ──────── */
+.sp-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.sp-row:last-child{border-bottom:0}
+.sp-name{font-size:.8rem;font-weight:500}
+.sp-code{font-size:.68rem;color:var(--muted);font-family:var(--mono)}
+.sp-stock{font-size:.8rem;font-family:var(--mono)}
+.sp-stock.low{color:var(--danger);font-weight:700}
+.sp-stock.ok{color:var(--ok)}
+
+/* ──────── TIMELINE ──────── */
+.tl-item{display:flex;gap:10px;margin-bottom:12px}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;gap:0}
+.tl-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);flex-shrink:0;background:#fff}
+.tl-dot.filled{background:var(--accent)}
+.tl-line{flex:1;width:2px;background:var(--border2);margin-top:2px}
+.tl-content{flex:1;padding-bottom:12px}
+.tl-time{font-size:.68rem;color:var(--muted);font-family:var(--mono);margin-bottom:2px}
+.tl-text{font-size:.8rem;color:var(--ink2)}
+
+/* ──────── TOAST ──────── */
+#toast{position:fixed;top:calc(env(safe-area-inset-top) + 70px);left:50%;transform:translateX(-50%);z-index:200;background:var(--ok);color:#fff;padding:10px 18px;border-radius:999px;font-size:.82rem;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.2);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+#toast.warn{background:var(--warn)}
+#toast.danger{background:var(--danger)}
+
+/* ──────── BADGE ──────── */
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;background:var(--danger);border-radius:999px;font-size:.65rem;font-weight:700;color:#fff;padding:0 5px}
+
+/* ──────── DIVIDER ──────── */
+.divider{height:1px;background:var(--border);margin:12px 0}
+
+/* ──────── TAG ──────── */
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:3px 8px;font-size:.7rem;color:var(--ink2)}
+
+/* ──────── MAP PLACEHOLDER ──────── */
+.map-placeholder{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r2);height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--muted);font-size:.8rem;position:relative;overflow:hidden}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:24px 24px;opacity:.5}
+.map-dot{width:10px;height:10px;background:var(--danger);border-radius:50%;box-shadow:0 0 8px var(--danger);animation:pulse 1.5s infinite}
+.map-dot-ok{background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.7}}
+
+/* ──────── USER LIST ──────── */
+.user-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.user-row:last-child{border-bottom:0}
+.user-avatar{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.user-name{font-size:.82rem;font-weight:600;color:var(--ink)}
+.user-role{font-size:.68rem;color:var(--muted)}
+
+/* ──────── CAL ROW ──────── */
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.cal-day{background:#fff;border:1px solid var(--border2);border-radius:8px;padding:6px 4px;text-align:center;cursor:pointer;transition:border-color .15s}
+.cal-day.has-pm{border-bottom:3px solid #6d28d9}
+.cal-day.has-cm{border-bottom:3px solid #dc2626}
+.cal-day.today{border-color:var(--accent);background:#eff6ff}
+.cal-day-num{font-size:.8rem;font-weight:600;color:var(--ink)}
+.cal-day-name{font-size:.6rem;color:var(--muted)}
+
+/* ──────── SPAREPART BADGE ──────── */
+.sp-alert{background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:.75rem;color:#b91c1c;margin-bottom:8px}
+
+/* ──────── NOTIF ──────── */
+.notif-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.notif-item:last-child{border-bottom:0}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+.notif-dot.read{background:transparent;border:2px solid var(--border2)}
+.notif-text{font-size:.8rem;color:var(--ink2);line-height:1.4}
+.notif-time{font-size:.68rem;color:var(--muted);margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ═══════════════════════════════════ TOPBAR ═══════════════════════════════════ -->
+<header class="topbar">
+  <div class="topbar-logo">⚙</div>
+  <div class="topbar-text">
+    <div class="topbar-title">eMaintenance</div>
+    <div class="topbar-sub" id="topbarSub">คอนกรีตผสมเสร็จ · 350 โรงงาน</div>
+  </div>
+  <div class="topbar-actions">
+    <div class="icon-btn" onclick="openModal('notifModal')" style="position:relative">
+      🔔
+      <span class="badge" style="position:absolute;top:-4px;right:-4px;font-size:.55rem;min-width:15px;height:15px">3</span>
+    </div>
+    <div class="icon-btn" onclick="openModal('profileModal')">👤</div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════ MAIN ═══════════════════════════════════ -->
+<main class="content" id="mainContent">
+
+<!-- ════════ PAGE: DASHBOARD ════════ -->
+<div class="page active" id="page-dashboard">
+
+  <!-- Role Banner -->
+  <div class="role-banner">
+    <div class="role-avatar">👷</div>
+    <div class="role-info">
+      <h3 id="userName">สมชาย มั่นคง</h3>
+      <p id="userPlant">โรงงานบางปะกง 1 · Plant BP-01</p>
+    </div>
+    <div class="role-tag" id="userRole">Operator</div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="alert-strip danger" id="alertCM" style="cursor:pointer" onclick="showPage('cm-list')">
+    <span class="alert-icon">🚨</span>
+    <span>มี CM เร่งด่วน 2 เคส รอดำเนินการวันนี้</span>
+  </div>
+
+  <!-- KPI -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">สถานะวันนี้ · <span id="kpiDate">24 ก.พ. 2569</span></span>
+      <span class="card-badge done" style="background:#d1fae5;color:#065f46;border:1px solid #6ee7b7">● Live</span>
+    </div>
+    <div class="card-body">
+      <div class="kpi-grid">
+        <div class="kpi ok-bg" onclick="showPage('inspect')">
+          <div class="kpi-num ok" id="kpiDone">4</div>
+          <div class="kpi-label">ตรวจแล้ว</div>
+        </div>
+        <div class="kpi warn-bg" onclick="showPage('inspect')">
+          <div class="kpi-num warn" id="kpiPending">2</div>
+          <div class="kpi-label">รอตรวจ</div>
+        </div>
+        <div class="kpi danger-bg" onclick="showPage('cm-list')">
+          <div class="kpi-num danger" id="kpiIssue">3</div>
+          <div class="kpi-label">CM เปิดอยู่</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="progress-row">
+        <span>ความคืบหน้าตรวจวันนี้</span>
+        <strong>4 / 6 หมวด</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill green" style="width:66%"></div></div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="card">
+    <div class="card-head"><span class="card-title">งานหลัก</span></div>
+    <div class="card-body">
+      <div class="action-grid">
+        <div class="action-btn" onclick="showPage('inspect')">
+          <span class="ab-icon">📋</span>
+          <span class="ab-title">ตรวจเช็กประจำวัน</span>
+          <span class="ab-sub">Checklist 6 หมวด</span>
+        </div>
+        <div class="action-btn" onclick="openModal('reportCMModal')">
+          <span class="ab-icon">🚨</span>
+          <span class="ab-title">แจ้งซ่อม (CM)</span>
+          <span class="ab-sub">Corrective Maintenance</span>
+        </div>
+        <div class="action-btn" onclick="showPage('plan')">
+          <span class="ab-icon">📅</span>
+          <span class="ab-title">แผนงาน PM</span>
+          <span class="ab-sub">Preventive Maintenance</span>
+        </div>
+        <div class="action-btn" onclick="showPage('sparepart')">
+          <span class="ab-icon">🔩</span>
+          <span class="ab-title">อะไหล่</span>
+          <span class="ab-sub">Sparepart & Stock</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent CM -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">CM ล่าสุด</span>
+      <span style="font-size:.75rem;color:var(--accent);cursor:pointer" onclick="showPage('cm-list')">ดูทั้งหมด →</span>
+    </div>
+    <div class="card-body">
+      <div class="list" id="dashCmList"></div>
+    </div>
+  </div>
+
+  <!-- Upcoming PM -->
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">PM ที่กำลังจะถึง</span>
+    </div>
+    <div class="card-body">
+      <div class="list" id="dashPmList"></div>
+    </div>
+  </div>
+
+</div><!-- /page-dashboard -->
+
+<!-- ════════ PAGE: INSPECT CATEGORIES ════════ -->
+<div class="page" id="page-inspect">
+
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">เลือกหมวดตรวจเช็ก</span>
+      <span class="tag">BP-01</span>
+    </div>
+    <div class="card-body">
+      <div class="alert-strip ok" style="margin-bottom:10px">
+        <span class="alert-icon">✅</span>
+        <span>ตรวจแล้ว 4/6 หมวด · ยังเหลือ มิกเซอร์ + ปั๊มลม</span>
+      </div>
+      <div class="action-grid" id="categoryGrid"></div>
+    </div>
+  </div>
+
+</div><!-- /page-inspect -->
+
+<!-- ════════ PAGE: CHECKLIST ════════ -->
+<div class="page" id="page-checklist">
+
+  <!-- Header -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title" id="checklistTitle">Checklist</div>
+        <div style="font-size:.7rem;color:var(--muted);margin-top:2px" id="checklistSub"></div>
+      </div>
+      <span style="font-size:.75rem;color:var(--accent);cursor:pointer" onclick="showPage('inspect')">← กลับ</span>
+    </div>
+  </div>
+
+  <!-- Step 1: Quick verdict -->
+  <div id="clStep1">
+    <div style="padding:4px 2px 8px;font-size:.78rem;color:var(--muted);text-align:center">เลือกสถานะของหมวดนี้</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+
+      <!-- ปกติ -->
+      <button id="btnAllOk" onclick="quickNormal()" style="
+        background:#f0fdf4;border:2px solid #059669;border-radius:16px;
+        padding:22px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;
+        cursor:pointer;color:#065f46;transition:transform .1s,background .15s;font-family:var(--font)
+      " onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform='scale(1)'" ontouchstart="this.style.transform='scale(.97)'" ontouchend="this.style.transform='scale(1)'">
+        <span style="font-size:38px;line-height:1">✅</span>
+        <span style="font-size:.95rem;font-weight:700">ปกติทั้งหมด</span>
+        <span style="font-size:.72rem;opacity:.7">1 คลิก · บันทึกทันที</span>
+      </button>
+
+      <!-- พบปัญหา -->
+      <button id="btnHasIssue" onclick="enterIssueMode()" style="
+        background:#fff1f2;border:2px solid #dc2626;border-radius:16px;
+        padding:22px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;
+        cursor:pointer;color:#b91c1c;transition:transform .1s,background .15s;font-family:var(--font)
+      " onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform='scale(1)'" ontouchstart="this.style.transform='scale(.97)'" ontouchend="this.style.transform='scale(1)'">
+        <span style="font-size:38px;line-height:1">⚠️</span>
+        <span style="font-size:.95rem;font-weight:700">พบความผิดปกติ</span>
+        <span style="font-size:.72rem;opacity:.8">เลือกรายการที่มีปัญหา</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Step 2: Issue detail (hidden until btnHasIssue clicked) -->
+  <div id="clStep2" style="display:none;flex-direction:column;gap:8px">
+
+    <div class="card">
+      <div class="card-body" style="padding-bottom:6px">
+        <div style="font-size:.8rem;color:#b45309;font-weight:600;margin-bottom:8px">⚠️ เลือกรายการที่พบปัญหา (เลือกได้หลายรายการ)</div>
+        <div class="progress-row">
+          <span>รายการที่เลือก</span>
+          <strong id="progressText">0 รายการ</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill red" id="progressBar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="check-grid" id="checklistGrid"></div>
+
+    <div class="sticky-bar">
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button class="btn-outline" style="flex:1;font-size:.82rem" onclick="backToStep1()">← เปลี่ยนสถานะ</button>
+        <button style="flex:1;border:0;border-radius:10px;padding:11px;background:var(--danger);color:#fff;font-weight:700;font-size:.82rem;cursor:pointer" onclick="openModal('reportCMModal')">🚨 แจ้งซ่อม</button>
+      </div>
+      <button class="btn-primary" id="saveChecklist">บันทึกผลตรวจพร้อมปัญหา ✓</button>
+    </div>
+
+  </div>
+
+</div><!-- /page-checklist -->
+
+<!-- ════════ PAGE: CM LIST ════════ -->
+<div class="page" id="page-cm-list">
+
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">รายการ CM ทั้งหมด</span>
+      <span class="badge">5</span>
+    </div>
+    <div class="tabs" id="cmTabs">
+      <button class="tab-btn active" onclick="filterCM('all',this)">ทั้งหมด</button>
+      <button class="tab-btn" onclick="filterCM('open',this)">เปิดอยู่</button>
+      <button class="tab-btn" onclick="filterCM('progress',this)">กำลังซ่อม</button>
+      <button class="tab-btn" onclick="filterCM('done',this)">เสร็จแล้ว</button>
+    </div>
+    <div class="card-body" style="padding-top:10px">
+      <div class="list" id="cmList"></div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="openModal('reportCMModal')">+ แจ้งซ่อมใหม่</button>
+
+</div><!-- /page-cm-list -->
+
+<!-- ════════ PAGE: PLAN ════════ -->
+<div class="page" id="page-plan">
+
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">แผนงานซ่อมบำรุง</span>
+      <span class="tag">ก.พ. 2569</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterPlan('week',this)">7 วัน</button>
+      <button class="tab-btn" onclick="filterPlan('month',this)">เดือน</button>
+      <button class="tab-btn" onclick="filterPlan('pm',this)">PM เท่านั้น</button>
+    </div>
+    <div class="card-body">
+      <div class="cal-week" id="calWeek"></div>
+    </div>
+    <div class="card-body" style="border-top:1px solid var(--border);padding-top:10px">
+      <div class="list" id="planList"></div>
+    </div>
+  </div>
+
+</div><!-- /page-plan -->
+
+<!-- ════════ PAGE: SPAREPART ════════ -->
+<div class="page" id="page-sparepart">
+
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">อะไหล่สำรอง</span>
+      <button class="icon-btn" style="font-size:13px;width:auto;padding:0 10px" onclick="openModal('addPartModal')">+ เบิก</button>
+    </div>
+    <div class="card-body">
+      <div class="sp-alert">⚠️ อะไหล่ใกล้หมด 3 รายการ – กรุณาแจ้งจัดซื้อ</div>
+      <div class="input-row" style="margin-bottom:0">
+        <input class="input-field" placeholder="🔍 ค้นหาอะไหล่..." id="partSearch" oninput="filterParts(this.value)"/>
+      </div>
+    </div>
+    <div class="card-body" style="border-top:1px solid var(--border);padding-top:8px">
+      <div id="partList"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="card-title">ประวัติการเบิกอะไหล่</span></div>
+    <div class="card-body">
+      <div id="partHistory"></div>
+    </div>
+  </div>
+
+</div><!-- /page-sparepart -->
+
+<!-- ════════ PAGE: OVERVIEW (Manager) ════════ -->
+<div class="page" id="page-overview">
+
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">ภาพรวมทั่วประเทศ</span>
+      <span class="tag" id="overviewScope">ทุกภาค</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="drillLevel('country',this)">ประเทศ</button>
+      <button class="tab-btn" onclick="drillLevel('region',this)">ภาค</button>
+      <button class="tab-btn" onclick="drillLevel('dept',this)">แผนก</button>
+      <button class="tab-btn" onclick="drillLevel('plant',this)">โรงงาน</button>
+    </div>
+    <div class="card-body">
+      <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px">
+        <div class="kpi">
+          <div class="kpi-num" style="color:var(--accent);font-size:1.6rem">350</div>
+          <div class="kpi-label">โรงงานทั้งหมด</div>
+        </div>
+        <div class="kpi ok-bg">
+          <div class="kpi-num ok" style="font-size:1.6rem">312</div>
+          <div class="kpi-label">ตรวจแล้ววันนี้</div>
+        </div>
+        <div class="kpi danger-bg">
+          <div class="kpi-num danger" style="font-size:1.3rem">47</div>
+          <div class="kpi-label">CM เปิดอยู่</div>
+        </div>
+        <div class="kpi warn-bg">
+          <div class="kpi-num warn" style="font-size:1.3rem">12</div>
+          <div class="kpi-label">CM เกินกำหนด</div>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <div class="map-grid"></div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px">
+          <span style="font-size:26px">🗺️</span>
+          <span>แผนที่ภาพรวมโรงงาน</span>
+          <div style="display:flex;gap:12px;font-size:.65rem">
+            <span style="display:flex;align-items:center;gap:4px"><span class="map-dot"></span>มีปัญหา</span>
+            <span style="display:flex;align-items:center;gap:4px"><span class="map-dot map-dot-ok"></span>ปกติ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body" style="border-top:1px solid var(--border)">
+      <div class="sec-head">สถิติรายภาค</div>
+      <div id="regionStats"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="card-title">CM เร่งด่วน · ทั่วประเทศ</span><span class="badge">12</span></div>
+    <div class="card-body"><div class="list" id="overviewCmList"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="card-title">โรงงานที่ยังไม่ตรวจวันนี้</span></div>
+    <div class="card-body">
+      <div class="list" id="uninspectedList"></div>
+    </div>
+  </div>
+
+</div><!-- /page-overview -->
+
+</main><!-- /content -->
+
+<!-- ═══════════════════════════════════ BOTTOM NAV ═══════════════════════════════════ -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner nav-5" id="bottomNav">
+    <button class="nav-btn active" data-page="dashboard">
+      <span class="nav-icon">🏠</span>หน้าหลัก
+    </button>
+    <button class="nav-btn" data-page="inspect">
+      <span class="nav-icon">📋</span>ตรวจเช็ก
+    </button>
+    <button class="nav-btn" data-page="cm-list">
+      <span class="nav-icon">🔧</span>CM
+    </button>
+    <button class="nav-btn" data-page="plan">
+      <span class="nav-icon">📅</span>แผนงาน
+    </button>
+    <button class="nav-btn" data-page="overview">
+      <span class="nav-icon">📊</span>ภาพรวม
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ MODALS ═══════════════════════════════════ -->
+
+<!-- REPORT CM MODAL -->
+<div class="modal-overlay" id="reportCMModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <span class="modal-title">🚨 แจ้งซ่อม (CM)</span>
+      <span class="modal-close" onclick="closeModal('reportCMModal')">✕</span>
+    </div>
+    <div class="modal-body">
+      <div class="input-row">
+        <label class="input-label">เครื่องจักร / ระบบ *</label>
+        <select class="select-field" id="cmMachine">
+          <option value="">-- เลือกเครื่องจักร --</option>
+          <option>มิกเซอร์ #1</option>
+          <option>มิกเซอร์ #2</option>
+          <option>ชุดชั่งซีเมนต์</option>
+          <option>ชุดชั่งน้ำ</option>
+          <option>ชุดชั่งน้ำยา</option>
+          <option>สกรูซีเมนต์</option>
+          <option>ระบบปั๊มลม</option>
+          <option>คอมเพรสเซอร์</option>
+          <option>ระบบ Conveyor</option>
+          <option>อื่นๆ</option>
+        </select>
+      </div>
+      <div class="input-row">
+        <label class="input-label">ประเภทปัญหา *</label>
+        <select class="select-field" id="cmType">
+          <option value="">-- ประเภทปัญหา --</option>
+          <option>เครื่องเสีย / หยุดทำงาน</option>
+          <option>เสียงผิดปกติ</option>
+          <option>การรั่วซึม</option>
+          <option>ค่าไม่ตรงสเปค</option>
+          <option>Sensor / อุปกรณ์ควบคุมผิดปกติ</option>
+          <option>ไฟฟ้าขัดข้อง</option>
+          <option>อื่นๆ</option>
+        </select>
+      </div>
+      <div class="input-row">
+        <label class="input-label">ระดับความเร่งด่วน *</label>
+        <div style="display:flex;gap:8px;margin-top:2px">
+          <button class="check-radio" id="priHigh" onclick="selectPriority('high')">🔴 เร่งด่วนมาก</button>
+          <button class="check-radio" id="priMed" onclick="selectPriority('med')">🟡 ปานกลาง</button>
+          <button class="check-radio" id="priLow" onclick="selectPriority('low')">🟢 ต่ำ</button>
+        </div>
+      </div>
+      <div class="input-row">
+        <label class="input-label">รายละเอียดปัญหา *</label>
+        <textarea class="textarea-field" id="cmDesc" placeholder="อธิบายอาการที่พบ เช่น มิกเซอร์เกิดการสั่นสะเทือนผิดปกติ ช่วง 10:30 น. ระหว่างผลิต..."></textarea>
+      </div>
+      <div class="input-row">
+        <label class="input-label">อะไหล่ที่ต้องการ (ถ้าทราบ)</label>
+        <input class="input-field" id="cmParts" placeholder="เช่น Bearing 6205, V-belt A-80"/>
+      </div>
+      <div class="input-row" style="margin-bottom:0">
+        <label class="input-label">แนบรูปภาพ</label>
+        <div style="background:var(--surface2);border:1px dashed var(--border2);border-radius:10px;padding:20px;text-align:center;color:var(--muted);font-size:.8rem;cursor:pointer">
+          📷 แตะเพื่อถ่ายรูป / เลือกไฟล์
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="submitCM()">ส่งคำร้องซ่อม →</button>
+      <button class="btn-outline" onclick="closeModal('reportCMModal')">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- CM DETAIL MODAL -->
+<div class="modal-overlay" id="cmDetailModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <span class="modal-title" id="cmDetailTitle">รายละเอียด CM</span>
+      <span class="modal-close" onclick="closeModal('cmDetailModal')">✕</span>
+    </div>
+    <div class="modal-body" id="cmDetailBody"></div>
+    <div class="modal-footer" id="cmDetailFooter"></div>
+  </div>
+</div>
+
+<!-- ADD PART MODAL -->
+<div class="modal-overlay" id="addPartModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <span class="modal-title">เบิกอะไหล่</span>
+      <span class="modal-close" onclick="closeModal('addPartModal')">✕</span>
+    </div>
+    <div class="modal-body">
+      <div class="input-row">
+        <label class="input-label">รายการอะไหล่ *</label>
+        <select class="select-field">
+          <option>Bearing 6205 ZZ</option>
+          <option>V-Belt A-80</option>
+          <option>Oil Seal 35x52x7</option>
+          <option>Relay MY4N 24VDC</option>
+          <option>สายยางดูด 1"</option>
+        </select>
+      </div>
+      <div class="input-row">
+        <label class="input-label">จำนวน *</label>
+        <input class="input-field" type="number" placeholder="1" min="1"/>
+      </div>
+      <div class="input-row">
+        <label class="input-label">CM Reference (ถ้ามี)</label>
+        <input class="input-field" placeholder="CM-2026-0043"/>
+      </div>
+      <div class="input-row" style="margin-bottom:0">
+        <label class="input-label">หมายเหตุ</label>
+        <textarea class="textarea-field" style="min-height:60px" placeholder="เหตุผลการเบิก..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="toast('เบิกอะไหล่สำเร็จ ✓');closeModal('addPartModal')">ยืนยันเบิก</button>
+      <button class="btn-outline" onclick="closeModal('addPartModal')">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <span class="modal-title">โปรไฟล์ผู้ใช้</span>
+      <span class="modal-close" onclick="closeModal('profileModal')">✕</span>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:64px;height:64px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px">👷</div>
+        <div style="font-size:1.05rem;font-weight:700" id="profileName">สมชาย มั่นคง</div>
+        <div style="font-size:.78rem;color:var(--muted)" id="profileDetail">Operator · โรงงานบางปะกง 1</div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec-head">เปลี่ยนโหมดผู้ใช้ (Demo)</div>
+      <div class="list">
+        <div class="list-item" onclick="setRole('operator')">
+          <div><h4>👷 Operator</h4><div class="li-meta"><span>ประจำโรงงาน 1 แห่ง</span></div></div>
+          <span class="chip done" id="roleIndOp">✓</span>
+        </div>
+        <div class="list-item" onclick="setRole('supervisor')">
+          <div><h4>👨‍🔧 หัวหน้าโรงงาน</h4><div class="li-meta"><span>ดูแล 1-2 โรงงาน</span></div></div>
+          <span class="chip pm" id="roleIndSup" style="display:none">✓</span>
+        </div>
+        <div class="list-item" onclick="setRole('dept')">
+          <div><h4>📊 ผู้จัดการแผนก</h4><div class="li-meta"><span>ดูแล 6-8 โรงงาน</span></div></div>
+          <span class="chip pm" id="roleIndDept" style="display:none">✓</span>
+        </div>
+        <div class="list-item" onclick="setRole('regional')">
+          <div><h4>🗺️ ผู้จัดการภาค</h4><div class="li-meta"><span>ดูแล 2-4 แผนก</span></div></div>
+          <span class="chip pm" id="roleIndReg" style="display:none">✓</span>
+        </div>
+        <div class="list-item" onclick="setRole('director')">
+          <div><h4>🏢 ผู้อำนวยการกิจการ</h4><div class="li-meta"><span>ดูแลทั่วประเทศ</span></div></div>
+          <span class="chip pm" id="roleIndDir" style="display:none">✓</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('profileModal')">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIF MODAL -->
+<div class="modal-overlay" id="notifModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <span class="modal-title">การแจ้งเตือน</span>
+      <span class="modal-close" onclick="closeModal('notifModal')">✕</span>
+    </div>
+    <div class="modal-body">
+      <div class="notif-item" onclick="closeModal('notifModal');showPage('cm-list')">
+        <span class="notif-dot"></span>
+        <div>
+          <div class="notif-text">🚨 CM-2026-0043 ได้รับมอบหมายให้คุณดำเนินการ</div>
+          <div class="notif-time">10 นาทีที่แล้ว</div>
+        </div>
+      </div>
+      <div class="notif-item" onclick="closeModal('notifModal')">
+        <span class="notif-dot"></span>
+        <div>
+          <div class="notif-text">📅 PM มิกเซอร์ #1 ครบกำหนดในวันพรุ่งนี้</div>
+          <div class="notif-time">2 ชั่วโมงที่แล้ว</div>
+        </div>
+      </div>
+      <div class="notif-item" onclick="closeModal('notifModal')">
+        <span class="notif-dot"></span>
+        <div>
+          <div class="notif-text">⚠️ อะไหล่ Bearing 6205 เหลือ 2 ชิ้น ใกล้หมดสต็อก</div>
+          <div class="notif-time">5 ชั่วโมงที่แล้ว</div>
+        </div>
+      </div>
+      <div class="notif-item" onclick="closeModal('notifModal')">
+        <span class="notif-dot read"></span>
+        <div>
+          <div class="notif-text" style="color:var(--muted)">✅ CM-2026-0038 เสร็จสิ้นแล้ว</div>
+          <div class="notif-time">เมื่อวาน</div>
+        </div>
+      </div>
+      <div class="notif-item" onclick="closeModal('notifModal')">
+        <span class="notif-dot read"></span>
+        <div>
+          <div class="notif-text" style="color:var(--muted)">📋 รายงานประจำเดือน ม.ค. 2569 พร้อมแล้ว</div>
+          <div class="notif-time">3 วันที่แล้ว</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('notifModal')">ปิด</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div id="toast">บันทึกสำเร็จ ✓</div>
+
+<script>
+// ─────────────────── DATA ───────────────────
+const CATEGORIES = {
+  'มิกเซอร์': {icon:'🌀', items:[
+    {text:'ตรวจความพร้อมระบบหล่อลื่น', hint:'ดู oil level & ตรวจ Grease nipple'},
+    {text:'เช็กการรั่วซึมของ Hydraulic', hint:'ดูรอยซึมที่ Oil seal & ท่อ'},
+    {text:'ทดสอบ Emergency stop', hint:'กด E-stop ทุกจุด ต้องหยุดทันที'},
+    {text:'ตรวจเสียงผิดปกติของมอเตอร์', hint:'ฟังเสียง Bearing & Vibration'},
+    {text:'เช็ก Blade & Liner wear', hint:'วัดความหนาที่เหลือ ≥ 8 mm'},
+    {text:'ตรวจน้ำมันเกียร์', hint:'Level ต้องอยู่ระหว่าง Min-Max'}
+  ]},
+  'ชุดชั่งซีเมนต์': {icon:'⚖️', items:[
+    {text:'เช็กค่า Load cell', hint:'Zero ±2 kg, Calibration ±0.5%'},
+    {text:'ตรวจการค้างของ Slide gate', hint:'เปิด-ปิด ต้องลื่น ไม่มีสิ่งแปลกปลอม'},
+    {text:'ทำความสะอาด Hopper', hint:'ระบาย Cement ค้างออกให้หมด'},
+    {text:'ทดสอบ Calibration', hint:'Test load 500 kg ≤ ±2 kg'}
+  ]},
+  'ชุดชั่งน้ำยา': {icon:'💧', items:[
+    {text:'เช็กปั๊มจ่ายน้ำยา', hint:'ไม่รั่วซึม, Flow ตรงสเปค'},
+    {text:'ตรวจสายดูดและวาล์ว', hint:'ไม่มีอุดตัน ไม่มีรอยแตก'},
+    {text:'ยืนยันค่า Flow meter', hint:'เปรียบเทียบ ±1% กับ Reference'},
+    {text:'ตรวจถังน้ำยาและระดับ', hint:'Level ≥ 20% ของถัง'}
+  ]},
+  'สกรูซีเมนต์': {icon:'🔩', items:[
+    {text:'ตรวจ Bearing หัว-ท้ายสกรู', hint:'Temp ≤ 70°C, ไม่มีเสียงผิดปกติ'},
+    {text:'เช็กเสียงผิดปกติ', hint:'ไม่มีเสียงสั่น / บด / เสียดสี'},
+    {text:'เช็ก Alignment coupling', hint:'Offset ≤ 0.3 mm'}
+  ]},
+  'ระบบปั๊มลม': {icon:'💨', items:[
+    {text:'ตรวจแรงดันใช้งาน', hint:'7-8 bar, ไม่ต่ำกว่า 6.5 bar'},
+    {text:'ระบาย Condensate จากถังลม', hint:'เปิด Drain valve ทุกเช้า'},
+    {text:'ตรวจการทำงาน Auto drain', hint:'ทำงานทุก 15 นาที ระบาย ≥ 3 วินาที'},
+    {text:'เช็ก Air dryer', hint:'Dew point ≤ 3°C'}
+  ]},
+  'Safety': {icon:'🦺', items:[
+    {text:'เช็กสัญญาณเตือนหน้างาน', hint:'Alarm ทุกจุดต้องทำงานได้'},
+    {text:'ตรวจ Fire extinguisher', hint:'มีน้ำยาเต็ม, Seal ยังอยู่, ไม่หมดอายุ'},
+    {text:'ตรวจป้ายเตือนและทางหนีไฟ', hint:'ป้ายชัดเจน ทางหนีไม่มีสิ่งกีดขวาง'},
+    {text:'PPE พร้อมใช้งาน', hint:'Helmet, Safety shoe, Gloves, Goggles'}
+  ]}
+};
+
+const CM_DATA = [
+  {id:'CM-2026-0045',machine:'มิกเซอร์ #2',type:'เสียงผิดปกติ',plant:'BP-01 บางปะกง',desc:'สั่นสะเทือนผิดปกติ RPM สูง ช่วง 10:30 น.',priority:'high',status:'open',openedAt:'24/02/2569',planDate:'24/02/2569',reportedBy:'สมชาย มั่นคง'},
+  {id:'CM-2026-0044',machine:'ชุดชั่งน้ำยา',type:'ค่าไม่ตรงสเปค',plant:'BP-01 บางปะกง',desc:'Flow meter แสดงค่าผิดพลาด ±5% ซึ่งเกินกว่า Spec',priority:'med',status:'progress',openedAt:'23/02/2569',planDate:'25/02/2569',reportedBy:'สมชาย มั่นคง'},
+  {id:'CM-2026-0043',machine:'ระบบปั๊มลม',type:'แรงดันตก',plant:'LK-02 ลาดกระบัง',desc:'ลมตกต่ำกว่า 6 bar ช่วง Peak load 13:00-15:00 น.',priority:'high',status:'progress',openedAt:'22/02/2569',planDate:'24/02/2569',reportedBy:'วิชัย สงวนแสง'},
+  {id:'CM-2026-0041',machine:'สกรูซีเมนต์',type:'เสียงผิดปกติ',plant:'CB-03 ชลบุรี',desc:'Bearing ท้ายสกรูมีเสียง Grinding ชัดเจน',priority:'high',status:'open',openedAt:'21/02/2569',planDate:'26/02/2569',reportedBy:'ประสิทธิ์ ดีงาม'},
+  {id:'CM-2026-0038',machine:'ชุดชั่งซีเมนต์',type:'ค่าไม่ตรงสเปค',plant:'AY-05 อยุธยา',desc:'Load cell drift เกิน ±3 kg ต้อง Recalibrate',priority:'med',status:'done',openedAt:'18/02/2569',planDate:'20/02/2569',reportedBy:'นิรันดร์ พงษ์ดี'}
+];
+
+const PM_DATA = [
+  {id:'PM-2026-021',task:'PM มิกเซอร์ 3,000 ชม.',plant:'BP-01 บางปะกง',machine:'มิกเซอร์ #1',date:'จ. 24 ก.พ.',time:'09:00',type:'pm'},
+  {id:'PM-2026-022',task:'Calibration ชุดชั่ง',plant:'LK-02 ลาดกระบัง',machine:'ชุดชั่งซีเมนต์',date:'อ. 25 ก.พ.',time:'13:30',type:'pm'},
+  {id:'PM-2026-023',task:'ตรวจระบบปั๊มลม 500 ชม.',plant:'CB-03 ชลบุรี',machine:'Air Compressor',date:'พ. 26 ก.พ.',time:'10:00',type:'pm'},
+  {id:'PM-2026-024',task:'Safety Audit ประจำเดือน',plant:'BP-01 บางปะกง',machine:'ระบบ Safety ทั้งหมด',date:'พฤ. 27 ก.พ.',time:'15:00',type:'pm'},
+  {id:'PM-2026-025',task:'เปลี่ยน Oil Mixer #2',plant:'AY-05 อยุธยา',machine:'มิกเซอร์ #2',date:'ศ. 28 ก.พ.',time:'08:00',type:'pm'}
+];
+
+const PARTS = [
+  {code:'BRG-6205',name:'Bearing 6205 ZZ',machine:'มิกเซอร์',stock:2,min:5,unit:'ชิ้น'},
+  {code:'VBT-A80',name:'V-Belt A-80',machine:'คอมเพรสเซอร์',stock:4,min:4,unit:'เส้น'},
+  {code:'OSL-3552',name:'Oil Seal 35x52x7',machine:'มิกเซอร์',stock:1,min:3,unit:'ชิ้น'},
+  {code:'RLY-MY4N',name:'Relay MY4N 24VDC',machine:'Panel',stock:6,min:4,unit:'ตัว'},
+  {code:'HOS-1IN',name:'สายยางดูด 1"',machine:'ปั๊มน้ำยา',stock:10,min:5,unit:'เมตร'},
+  {code:'GRS-EP2',name:'Grease EP2',machine:'ทั่วไป',stock:3,min:2,unit:'กก.'},
+  {code:'FLT-HYD',name:'กรอง Hydraulic',machine:'มิกเซอร์',stock:0,min:2,unit:'อัน'}
+];
+
+const REGIONS = [
+  {name:'ภาคกลาง/กรุงเทพ',icon:'🏙️',plants:85,cm:14,inspected:78,color:'#3b82f6'},
+  {name:'ภาคตะวันออก',icon:'🌊',plants:62,cm:8,inspected:56,color:'#10b981'},
+  {name:'ภาคเหนือ',icon:'🏔️',plants:55,cm:5,inspected:50,color:'#8b5cf6'},
+  {name:'ภาคอีสาน',icon:'🌾',plants:70,cm:11,inspected:62,color:'#f59e0b'},
+  {name:'ภาคตะวันตก',icon:'🌿',plants:40,cm:4,inspected:37,color:'#06b6d4'},
+  {name:'ภาคใต้',icon:'🌴',plants:38,cm:5,inspected:29,color:'#ec4899'}
+];
+
+// ─────────────────── STATE ───────────────────
+let currentPage = 'dashboard';
+let currentCategory = null;
+let checkStates = {};
+let selectedPriority = null;
+let currentRole = 'operator';
+let cmFilter = 'all';
+
+function safeParseArray(rawValue){
+  try{
+    const parsed = JSON.parse(rawValue || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  }catch{
+    return [];
+  }
+}
+
+function getDoneCategories(){
+  return safeParseArray(localStorage.getItem('doneCategories'));
+}
+
+function setDoneCategories(list){
+  localStorage.setItem('doneCategories', JSON.stringify(list));
+}
+
+// ─────────────────── NAVIGATION ───────────────────
+function showPage(page){
+  const el = document.getElementById('page-'+page);
+  if(!el) return;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentPage = page;
+  document.querySelectorAll('[data-page]').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+  if(page==='inspect') renderCategories();
+  if(page==='cm-list') renderCMList();
+  if(page==='plan') renderPlan();
+  if(page==='sparepart') renderParts();
+  if(page==='overview') renderOverview();
+}
+
+document.querySelectorAll('[data-page]').forEach(btn => {
+  btn.addEventListener('click', ()=> showPage(btn.dataset.page));
+});
+
+// ─────────────────── CATEGORIES ───────────────────
+function renderCategories(){
+  const grid = document.getElementById('categoryGrid');
+  grid.innerHTML='';
+  const doneSet = getDoneCategories();
+  Object.keys(CATEGORIES).forEach(name => {
+    const cat = CATEGORIES[name];
+    const done = doneSet.includes(name);
+    const btn = document.createElement('div');
+    btn.className='action-btn';
+    btn.style.position='relative';
+    btn.innerHTML=`
+      <span class="ab-icon">${cat.icon}</span>
+      <span class="ab-title">${name}</span>
+      <span class="ab-sub">${cat.items.length} รายการ${done?' · ✅ ตรวจแล้ว':''}</span>
+      ${done?'<span class="chip done" style="position:absolute;top:8px;right:8px;font-size:.6rem">✓</span>':''}
+    `;
+    btn.addEventListener('click',()=>openChecklist(name));
+    grid.appendChild(btn);
+  });
+}
+
+// ─────────────────── CHECKLIST ───────────────────
+function openChecklist(name){
+  currentCategory = name;
+  const cat = CATEGORIES[name];
+  if(!checkStates[name]) checkStates[name] = cat.items.map(()=>({status:null}));
+  document.getElementById('checklistTitle').textContent = cat.icon+' '+name;
+  document.getElementById('checklistSub').textContent = cat.items.length+' รายการตรวจ';
+  // Always show Step 1 (quick verdict) first
+  document.getElementById('clStep1').style.display='';
+  document.getElementById('clStep2').style.display='none';
+  showPage('checklist');
+}
+
+/* ── 1-click: all normal ── */
+function quickNormal(){
+  const cat = CATEGORIES[currentCategory];
+  checkStates[currentCategory] = cat.items.map(()=>({status:'ok'}));
+  saveAndReturn(false);
+}
+
+/* ── enter issue mode: show checklist ── */
+function enterIssueMode(){
+  document.getElementById('clStep1').style.display='none';
+  document.getElementById('clStep2').style.display='flex';
+  renderChecklistItems();
+}
+
+function backToStep1(){
+  document.getElementById('clStep1').style.display='';
+  document.getElementById('clStep2').style.display='none';
+}
+
+function renderChecklistItems(){
+  const cat = CATEGORIES[currentCategory];
+  const grid = document.getElementById('checklistGrid');
+  grid.innerHTML='';
+  cat.items.forEach((item,i)=>{
+    const state = checkStates[currentCategory][i];
+    const isIssue = state.status==='issue';
+    const div = document.createElement('div');
+    div.className='check-item'+(isIssue?' issue':'');
+    div.innerHTML=`
+      <div class="check-cb" style="${isIssue?'background:var(--danger);border-color:var(--danger);':''}">${isIssue?'!':''}</div>
+      <div class="check-label">
+        <strong>${item.text}</strong>
+        <small>${item.hint}</small>
+      </div>
+      <button class="check-radio${isIssue?' sel-issue':''}" onclick="toggleIssue(${i})" style="flex-shrink:0;padding:6px 12px;font-size:.75rem">
+        ${isIssue?'✗ มีปัญหา':'เลือก'}
+      </button>
+    `;
+    grid.appendChild(div);
+  });
+  updateProgress();
+}
+
+function toggleIssue(i){
+  const cur = checkStates[currentCategory][i].status;
+  checkStates[currentCategory][i].status = cur==='issue' ? null : 'issue';
+  renderChecklistItems();
+}
+
+function updateProgress(){
+  const items = checkStates[currentCategory];
+  const issues = items.filter(s=>s.status==='issue').length;
+  document.getElementById('progressText').textContent=`${issues} รายการ`;
+  const pct = items.length ? Math.round(issues/items.length*100) : 0;
+  const bar = document.getElementById('progressBar');
+  bar.style.width=pct+'%';
+}
+
+function saveAndReturn(hasIssue){
+  const doneSet = getDoneCategories();
+  const isNewDone = !doneSet.includes(currentCategory);
+  if(isNewDone){
+    doneSet.push(currentCategory);
+    setDoneCategories(doneSet);
+
+    const kpiDone = document.getElementById('kpiDone');
+    const kpiPending = document.getElementById('kpiPending');
+    kpiDone.textContent = String(Math.min(6, Number(kpiDone.textContent)+1));
+    kpiPending.textContent = String(Math.max(0, Number(kpiPending.textContent)-1));
+  }
+  if(hasIssue){
+    const cnt = checkStates[currentCategory].filter(s=>s.status==='issue').length;
+    toast(`บันทึกแล้ว · พบปัญหา ${cnt} รายการ กรุณาแจ้งซ่อม`,'warn');
+  } else {
+    toast(`✅ "${currentCategory}" ปกติ · บันทึกสำเร็จ`);
+  }
+  showPage('inspect');
+}
+
+document.getElementById('saveChecklist').addEventListener('click',()=>{
+  if(!currentCategory || !checkStates[currentCategory]){
+    toast('กรุณาเลือกหมวดตรวจเช็กก่อน','warn');
+    showPage('inspect');
+    return;
+  }
+  const issues = checkStates[currentCategory].filter(s=>s.status==='issue').length;
+  // Mark non-selected items as ok
+  checkStates[currentCategory].forEach(s=>{ if(s.status===null) s.status='ok'; });
+  saveAndReturn(issues>0);
+});
+
+// ─────────────────── CM LIST ───────────────────
+function filterCM(filter, btn){
+  cmFilter = filter;
+  document.querySelectorAll('#cmTabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderCMList();
+}
+
+function renderCMList(){
+  const list = document.getElementById('cmList');
+  list.innerHTML='';
+  let data = CM_DATA;
+  if(cmFilter!=='all') data = data.filter(c=>c.status===cmFilter);
+  data.forEach(cm=>{
+    const el = document.createElement('div');
+    el.className='cm-card';
+    const prColor = cm.priority==='high'?'var(--danger)':cm.priority==='med'?'var(--warn)':'var(--ok)';
+    const statusLabel = {open:'รอซ่อม',progress:'กำลังซ่อม',done:'เสร็จแล้ว'}[cm.status];
+    const statusClass = {open:'open',progress:'progress',done:'done'}[cm.status];
+    el.innerHTML=`
+      <div class="cm-card-head">
+        <div class="cm-priority-bar" style="background:${prColor}"></div>
+        <div style="flex:1">
+          <div class="cm-id">${cm.id}</div>
+          <div class="cm-title">${cm.machine} · ${cm.type}</div>
+        </div>
+        <span class="chip ${statusClass}">${statusLabel}</span>
+      </div>
+      <div class="cm-body">
+        <div class="cm-meta-row">
+          <span class="tag">📍 ${cm.plant}</span>
+          <span class="tag">📅 ${cm.planDate}</span>
+        </div>
+        <div style="font-size:.78rem;color:var(--ink2);margin-bottom:10px">${cm.desc}</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-outline" style="padding:8px" onclick="openCMDetail('${cm.id}')">รายละเอียด</button>
+          ${cm.status==='open'?`<button class="btn-primary" style="padding:8px" onclick="acceptCM('${cm.id}', event)">รับงาน</button>`:''}
+        </div>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function acceptCM(id, eventRef){
+  if(eventRef) eventRef.stopPropagation();
+  const cm = CM_DATA.find(c=>c.id===id);
+  if(!cm || cm.status!=='open') return;
+  cm.status = 'progress';
+  toast(`รับงาน ${id} แล้ว ✓`);
+  renderCMList();
+  renderDashLists();
+}
+
+function openCMDetail(id){
+  const cm = CM_DATA.find(c=>c.id===id);
+  if(!cm) return;
+  const prColor = cm.priority==='high'?'var(--danger)':cm.priority==='med'?'var(--warn)':'var(--ok)';
+  const prLabel = {high:'🔴 เร่งด่วนมาก',med:'🟡 ปานกลาง',low:'🟢 ต่ำ'}[cm.priority];
+  document.getElementById('cmDetailTitle').textContent = cm.id;
+  document.getElementById('cmDetailBody').innerHTML=`
+    <div style="background:var(--surface2);border-radius:10px;padding:12px;margin-bottom:12px">
+      <div style="font-size:1rem;font-weight:700;margin-bottom:6px">${cm.machine}</div>
+      <div style="font-size:.78rem;color:var(--ink2);margin-bottom:10px">${cm.desc}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="tag">📍 ${cm.plant}</span>
+        <span class="tag" style="color:${prColor}">${prLabel}</span>
+        <span class="tag">📅 ${cm.planDate}</span>
+      </div>
+    </div>
+    <div class="sec-head">ขั้นตอนการซ่อม</div>
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot filled"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">แจ้งซ่อม · ${cm.openedAt}</div><div class="tl-text">รับแจ้งจาก ${cm.reportedBy}</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot ${cm.status!=='open'?'filled':''}"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">รับงาน</div><div class="tl-text">${cm.status!=='open'?'ทีมซ่อมบำรุงรับงานแล้ว':'รอมอบหมาย'}</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot ${cm.status==='done'?'filled':''}"></div><div class="tl-line"></div></div>
+      <div class="tl-content"><div class="tl-time">ดำเนินการซ่อม</div><div class="tl-text">${cm.status==='done'?'ซ่อมเสร็จแล้ว':cm.status==='progress'?'กำลังดำเนินการ':'รอดำเนินการ'}</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot ${cm.status==='done'?'filled':''}"></div></div>
+      <div class="tl-content"><div class="tl-time">ปิดงาน</div><div class="tl-text">${cm.status==='done'?'ปิด CM เรียบร้อย':'รอปิดงาน'}</div></div>
+    </div>
+    ${cm.status!=='done'?`
+    <div class="sec-head" style="margin-top:12px">บันทึกการซ่อม</div>
+    <div class="input-row"><textarea class="textarea-field" placeholder="บันทึกผลการซ่อม อะไหล่ที่ใช้ ระยะเวลา..."></textarea></div>
+    `:''}
+  `;
+  document.getElementById('cmDetailFooter').innerHTML = cm.status!=='done' ? `
+    <button class="btn-primary" onclick="toast('อัพเดตสถานะแล้ว ✓');closeModal('cmDetailModal')">อัพเดตสถานะ</button>
+    <button class="btn-outline" onclick="closeModal('cmDetailModal')">ปิด</button>
+  ` : `<button class="btn-outline" onclick="closeModal('cmDetailModal')">ปิด</button>`;
+  openModal('cmDetailModal');
+}
+
+// ─────────────────── PLAN ───────────────────
+function renderPlan(){
+  // Calendar week
+  const cal = document.getElementById('calWeek');
+  cal.innerHTML='';
+  const days = ['จ','อ','พ','พฤ','ศ','ส','อา'];
+  const dates = [24,25,26,27,28,1,2];
+  const hasPM = [true,true,true,true,true,false,false];
+  const hasCM = [true,false,true,false,false,false,false];
+  days.forEach((d,i)=>{
+    const el = document.createElement('div');
+    el.className='cal-day'+(i===0?' today':'')+
+      (hasPM[i]&&hasCM[i]?' has-cm':hasPM[i]?' has-pm':'');
+    el.innerHTML=`<div class="cal-day-num">${dates[i]}</div><div class="cal-day-name">${d}</div>`;
+    cal.appendChild(el);
+  });
+  // List
+  const list = document.getElementById('planList');
+  list.innerHTML='';
+  PM_DATA.forEach(pm=>{
+    const el = document.createElement('div');
+    el.className='list-item';
+    el.innerHTML=`
+      <div>
+        <h4>${pm.task}</h4>
+        <div class="li-meta">
+          <span>🏭 ${pm.plant}</span>
+          <span>⚙️ ${pm.machine}</span>
+          <span>📅 ${pm.date} · ${pm.time} น.</span>
+        </div>
+      </div>
+      <span class="chip pm">PM</span>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function filterPlan(type, btn){
+  document.querySelectorAll('#page-plan .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+// ─────────────────── PARTS ───────────────────
+function renderParts(filter=''){
+  const list = document.getElementById('partList');
+  list.innerHTML='';
+  const filtered = PARTS.filter(p=> !filter || p.name.toLowerCase().includes(filter.toLowerCase()) || p.code.toLowerCase().includes(filter.toLowerCase()));
+  filtered.forEach(p=>{
+    const low = p.stock <= p.min;
+    const div = document.createElement('div');
+    div.className='sp-row';
+    div.innerHTML=`
+      <div><div class="sp-name">${p.name}</div><div class="sp-code">${p.code} · ${p.machine}</div></div>
+      <div style="text-align:right">
+        <div class="sp-stock ${low?'low':'ok'}">${p.stock} ${p.unit}</div>
+        <div style="font-size:.65rem;color:var(--muted)">Min: ${p.min}</div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+  // History
+  const hist = document.getElementById('partHistory');
+  hist.innerHTML=`
+    <div class="sp-row"><div><div class="sp-name">Bearing 6205 ZZ</div><div class="sp-code">CM-2026-0038 · วิชัย</div></div><div style="text-align:right"><div class="sp-stock">-2 ชิ้น</div><div style="font-size:.65rem;color:var(--muted)">22/02/2569</div></div></div>
+    <div class="sp-row"><div><div class="sp-name">V-Belt A-80</div><div class="sp-code">PM-2026-019 · สมชาย</div></div><div style="text-align:right"><div class="sp-stock">-1 เส้น</div><div style="font-size:.65rem;color:var(--muted)">20/02/2569</div></div></div>
+    <div class="sp-row"><div><div class="sp-name">Grease EP2</div><div class="sp-code">PM-2026-020 · ประสิทธิ์</div></div><div style="text-align:right"><div class="sp-stock">-1 กก.</div><div style="font-size:.65rem;color:var(--muted)">20/02/2569</div></div></div>
+  `;
+}
+
+function filterParts(val){ renderParts(val); }
+
+// ─────────────────── OVERVIEW ───────────────────
+function renderOverview(){
+  const regionStats = document.getElementById('regionStats');
+  regionStats.innerHTML='';
+  REGIONS.forEach(r=>{
+    const pct = Math.round(r.inspected/r.plants*100);
+    regionStats.innerHTML+=`
+      <div class="region-item" style="margin-bottom:8px">
+        <div class="region-dot" style="background:${r.color}22">${r.icon}</div>
+        <div class="region-text">
+          <div class="region-name">${r.name}</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+            <div class="sparkbar-track" style="flex:1"><div class="sparkbar-fill" style="width:${pct}%;background:${r.color}"></div></div>
+            <span style="font-size:.68rem;color:var(--muted);font-family:var(--mono)">${r.inspected}/${r.plants}</span>
+          </div>
+          <div style="font-size:.68rem;color:var(--muted);margin-top:2px">CM เปิด: <span style="color:${r.cm>8?'var(--danger)':'var(--warn)'}">${r.cm}</span></div>
+        </div>
+        <span class="region-arrow">›</span>
+      </div>
+    `;
+  });
+
+  // Overview CM
+  const ovCm = document.getElementById('overviewCmList');
+  ovCm.innerHTML='';
+  CM_DATA.filter(c=>c.status!=='done').forEach(cm=>{
+    const prColor = cm.priority==='high'?'var(--danger)':'var(--warn)';
+    const el = document.createElement('div');
+    el.className='list-item';
+    el.innerHTML=`
+      <div>
+        <h4 style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:${prColor};display:inline-block"></span>${cm.machine}</h4>
+        <div class="li-meta"><span>📍 ${cm.plant}</span><span>📅 ${cm.planDate}</span></div>
+      </div>
+      <span class="chip ${cm.status==='open'?'open':'progress'}">${cm.status==='open'?'รอซ่อม':'กำลังซ่อม'}</span>
+    `;
+    ovCm.appendChild(el);
+  });
+
+  // Uninspected
+  const uni = document.getElementById('uninspectedList');
+  uni.innerHTML='';
+  ['NK-12 นครปฐม','SS-08 สระบุรี','KK-04 ขอนแก่น','UB-11 อุบลฯ'].forEach(plant=>{
+    const el = document.createElement('div');
+    el.className='list-item';
+    el.innerHTML=`<div><h4>🏭 ${plant}</h4><div class="li-meta"><span>ยังไม่ตรวจเช็กวันนี้</span></div></div><span class="chip warn">รอ</span>`;
+    uni.appendChild(el);
+  });
+}
+
+function drillLevel(level, btn){
+  document.querySelectorAll('#page-overview .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('overviewScope').textContent = {country:'ทุกภาค',region:'ภาคตะวันออก',dept:'แผนก A',plant:'โรงงาน'}[level]||'ทั้งหมด';
+}
+
+// ─────────────────── DASHBOARD LISTS ───────────────────
+function renderDashLists(){
+  const dc = document.getElementById('dashCmList');
+  dc.innerHTML='';
+  CM_DATA.slice(0,3).forEach(cm=>{
+    const prColor = cm.priority==='high'?'var(--danger)':cm.priority==='med'?'var(--warn)':'var(--ok)';
+    const el = document.createElement('div');
+    el.className='list-item';
+    el.onclick=()=>openCMDetail(cm.id);
+    el.innerHTML=`
+      <div style="display:flex;align-items:center;gap:8px;flex:1">
+        <div style="width:6px;height:36px;background:${prColor};border-radius:3px;flex-shrink:0"></div>
+        <div>
+          <h4>${cm.machine} · ${cm.type}</h4>
+          <div class="li-meta"><span>📍 ${cm.plant}</span><span>📅 แผน ${cm.planDate}</span></div>
+        </div>
+      </div>
+      <span class="chip ${cm.status==='open'?'open':'progress'}">${cm.status==='open'?'รอซ่อม':'กำลังซ่อม'}</span>
+    `;
+    dc.appendChild(el);
+  });
+
+  const dp = document.getElementById('dashPmList');
+  dp.innerHTML='';
+  PM_DATA.slice(0,2).forEach(pm=>{
+    const el = document.createElement('div');
+    el.className='list-item';
+    el.innerHTML=`
+      <div><h4>${pm.task}</h4><div class="li-meta"><span>📍 ${pm.plant}</span><span>📅 ${pm.date} ${pm.time} น.</span></div></div>
+      <span class="chip pm">PM</span>
+    `;
+    dp.appendChild(el);
+  });
+}
+
+// ─────────────────── REPORT CM ───────────────────
+function selectPriority(p){
+  selectedPriority = p;
+  ['high','med','low'].forEach(x=>{
+    const btn = document.getElementById('pri'+x.charAt(0).toUpperCase()+x.slice(1));
+    btn.className='check-radio'+(p===x?' sel-ok':'');
+  });
+  if(p==='high') document.getElementById('priHigh').className='check-radio sel-issue';
+}
+
+function submitCM(){
+  const machine = document.getElementById('cmMachine').value;
+  const type = document.getElementById('cmType').value;
+  const desc = document.getElementById('cmDesc').value;
+  if(!machine||!type||!desc||!selectedPriority){
+    toast('กรุณากรอกข้อมูลให้ครบ','warn'); return;
+  }
+  toast('แจ้งซ่อมสำเร็จ! ทีมซ่อมบำรุงได้รับแจ้งแล้ว ✓');
+  closeModal('reportCMModal');
+  // Reset
+  document.getElementById('cmMachine').value='';
+  document.getElementById('cmType').value='';
+  document.getElementById('cmDesc').value='';
+  document.getElementById('cmParts').value='';
+  selectedPriority=null;
+  ['High','Med','Low'].forEach(x=>{ document.getElementById('pri'+x).className='check-radio'; });
+  const kpi = document.getElementById('kpiIssue');
+  kpi.textContent = String(Number(kpi.textContent)+1);
+}
+
+// ─────────────────── ROLE ───────────────────
+function setRole(role){
+  currentRole = role;
+  ['operator','supervisor','dept','regional','director'].forEach(r=>{
+    const el = document.getElementById('roleInd'+{operator:'Op',supervisor:'Sup',dept:'Dept',regional:'Reg',director:'Dir'}[r]);
+    if(el) el.style.display = r===role?'inline-flex':'none';
+  });
+  const configs = {
+    operator:{name:'สมชาย มั่นคง',plant:'โรงงานบางปะกง 1 · Plant BP-01',tag:'Operator',sub:'คอนกรีตผสมเสร็จ · โรงงาน BP-01'},
+    supervisor:{name:'วิชัย สงวนแสง',plant:'หัวหน้า · BP-01, BP-02',tag:'หัวหน้าโรงงาน',sub:'ดูแล 2 โรงงาน'},
+    dept:{name:'ประสิทธิ์ ดีงาม',plant:'ผู้จัดการแผนก · ภาคกลาง A',tag:'ผจก.แผนก',sub:'ดูแล 7 โรงงาน'},
+    regional:{name:'ภิรมย์ สุขสวัสดิ์',plant:'ผู้จัดการภาค · ภาคกลาง/กรุงเทพ',tag:'ผจก.ภาค',sub:'ดูแล 3 แผนก · 85 โรงงาน'},
+    director:{name:'ศิริชัย มหาธีรากุล',plant:'ผู้อำนวยการกิจการ',tag:'ผอ.กิจการ',sub:'ดูแลทั่วประเทศ 350 โรงงาน'}
+  };
+  const c = configs[role];
+  document.getElementById('userName').textContent=c.name;
+  document.getElementById('userPlant').textContent=c.plant;
+  document.getElementById('userRole').textContent=c.tag;
+  document.getElementById('topbarSub').textContent=c.sub;
+  document.getElementById('profileName').textContent=c.name;
+  document.getElementById('profileDetail').textContent=c.tag+' · '+c.plant;
+  closeModal('profileModal');
+  toast('เปลี่ยนโหมดเป็น '+c.tag+' ✓');
+}
+
+// ─────────────────── MODAL ───────────────────
+function openModal(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.style.display='flex';
+  setTimeout(()=>el.classList.add('open'),10);
+}
+function closeModal(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.remove('open');
+  setTimeout(()=>el.style.display='none',200);
+}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) closeModal(m.id); });
+});
+
+// ─────────────────── TOAST ───────────────────
+function toast(msg,type='ok'){
+  const t = document.getElementById('toast');
+  t.textContent=msg;
+  t.className='';
+  if(type==='warn') t.classList.add('warn');
+  if(type==='danger') t.classList.add('danger');
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ─────────────────── INIT ───────────────────
+function init(){
+  renderDashLists();
+  renderCategories();
+  renderCMList();
+  renderPlan();
+  renderParts();
+  renderOverview();
+  // Today date
+  const now = new Date();
+  const thMonths=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const d = `${now.getDate()} ${thMonths[now.getMonth()]} ${now.getFullYear()+543}`;
+  document.getElementById('kpiDate').textContent=d;
+}
+
+init();
+</script>
+</body>
+</html>
